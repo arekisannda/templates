@@ -21,7 +21,12 @@
         let
           getPackages =
             pkgs: with pkgs; [
-              pkgs.hello
+              deadnix
+              gitleaks
+              nvd
+              pre-commit
+              statix
+              treefmt
             ];
         in
         {
