@@ -46,6 +46,14 @@
               name = "FHS";
               targetPkgs = pkgs: (getPackages pkgs);
             }).env;
+
+          apps.setup = {
+            type = "app";
+            program = pkgs.writeShellScriptBin "setup" ''
+              nix run github:arekisannda/templates#init-just -- nix
+              nix run github:arekisannda/templates#init-pre-commit -- nix
+            '';
+          };
         };
 
       imports = [ ];

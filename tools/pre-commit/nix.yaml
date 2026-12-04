@@ -1,0 +1,14 @@
+repos:
+  - repo: https://github.com/astro/deadnix
+    rev: v1.3.2
+    hooks:
+      - id: deadnix
+
+  - repo: local
+    hooks:
+      - id: treefmt
+        name: Run code formatter
+        language: system
+        entry: treefmt --ci
+        pass_filenames: false
+        always_run: true
